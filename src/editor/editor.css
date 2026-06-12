@@ -1,0 +1,260 @@
+/* All editor styles are scoped under .sx-editor to avoid clashing with the
+   app shell. Dark, modern, screenshot-tool aesthetic. */
+
+.sx-editor {
+  --sx-bg: #1b1b1f;
+  --sx-panel: #26262b;
+  --sx-panel-2: #303036;
+  --sx-border: #3a3a42;
+  --sx-text: #e6e6ea;
+  --sx-text-dim: #9a9aa4;
+  --sx-accent: #007aff;
+  --sx-accent-press: #0a66d6;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sx-bg);
+  color: var(--sx-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 13px;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* ---- toolbar ---- */
+.sx-editor .sx-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--sx-panel);
+  border-bottom: 1px solid var(--sx-border);
+  flex-wrap: wrap;
+  z-index: 5;
+}
+
+.sx-editor .sx-tools,
+.sx-editor .sx-history,
+.sx-editor .sx-zoom,
+.sx-editor .sx-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sx-editor .sx-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 4px;
+  background: var(--sx-border);
+}
+
+.sx-editor .sx-spacer {
+  flex: 1 1 auto;
+}
+
+.sx-editor .sx-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sx-text);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.sx-editor .sx-tool:hover {
+  background: var(--sx-panel-2);
+}
+.sx-editor .sx-tool.is-active {
+  background: var(--sx-accent);
+  border-color: var(--sx-accent);
+  color: #fff;
+}
+.sx-editor .sx-tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---- colors ---- */
+.sx-editor .sx-colors {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sx-editor .sx-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35) inset;
+  cursor: pointer;
+  padding: 0;
+}
+.sx-editor .sx-swatch.is-active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--sx-accent);
+}
+.sx-editor .sx-swatch-custom {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(red, orange, yellow, lime, aqua, blue, magenta, red);
+  overflow: hidden;
+}
+.sx-editor .sx-swatch-custom input[type="color"] {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+/* ---- widths ---- */
+.sx-editor .sx-widths {
+  display: flex;
+  gap: 3px;
+}
+.sx-editor .sx-width {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--sx-border);
+  background: var(--sx-panel-2);
+  color: var(--sx-text);
+  cursor: pointer;
+  font-weight: 600;
+}
+.sx-editor .sx-width.is-active {
+  background: var(--sx-accent);
+  border-color: var(--sx-accent);
+  color: #fff;
+}
+
+/* ---- zoom ---- */
+.sx-editor .sx-zoom-pct {
+  min-width: 52px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--sx-border);
+  background: var(--sx-panel-2);
+  color: var(--sx-text);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.sx-editor .sx-zoom-pct:hover {
+  background: var(--sx-border);
+}
+
+/* ---- action buttons ---- */
+.sx-editor .sx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--sx-border);
+  background: var(--sx-panel-2);
+  color: var(--sx-text);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.12s ease;
+}
+.sx-editor .sx-btn:hover:not(:disabled) {
+  background: var(--sx-border);
+}
+.sx-editor .sx-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sx-editor .sx-btn-primary {
+  background: var(--sx-accent);
+  border-color: var(--sx-accent);
+  color: #fff;
+}
+.sx-editor .sx-btn-primary:hover:not(:disabled) {
+  background: var(--sx-accent-press);
+}
+.sx-editor .sx-close {
+  margin-left: 4px;
+}
+
+/* ---- stage / canvas ---- */
+.sx-editor .sx-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: auto;
+  background: repeating-conic-gradient(#222228 0% 25%, #1b1b1f 0% 50%) 50% / 24px
+    24px;
+}
+/* margin:auto centers the canvas when it fits AND keeps every edge reachable
+   via scrolling when it overflows (flex centering would clip the top-left). */
+.sx-editor .sx-canvas-host {
+  margin: auto;
+  padding: 24px;
+  line-height: 0;
+}
+.sx-editor .sx-canvas-host .canvas-container {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.sx-editor .sx-canvas-host canvas {
+  display: block;
+}
+
+/* ---- overlays ---- */
+.sx-editor .sx-loading,
+.sx-editor .sx-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: var(--sx-panel);
+  border: 1px solid var(--sx-border);
+  color: var(--sx-text-dim);
+  z-index: 4;
+}
+.sx-editor .sx-error {
+  color: #ff6b6b;
+}
+
+.sx-editor .sx-status {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  border: 1px solid var(--sx-border);
+  z-index: 6;
+  pointer-events: none;
+  animation: sx-fade 0.18s ease;
+}
+
+@keyframes sx-fade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
